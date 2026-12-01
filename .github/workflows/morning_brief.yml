@@ -2,8 +2,10 @@ name: Update Morning Briefing
 
 on:
   schedule:
-    - cron: '0 12 * * *'   # 7:00 AM EST (UTC-5)
-    - cron: '0 1 * * *'    # 8:00 PM EST (UTC-5) / 9:00 PM EDT (UTC-4)
+    # Off-the-hour minutes: GitHub delays/skips top-of-hour schedules most often
+    - cron: '23 10 * * *'  # 5:23 AM EST — primary morning run
+    - cron: '47 12 * * *'  # 7:47 AM EST — backup in case the first is skipped
+    - cron: '13 1 * * *'   # 8:13 PM EST — evening refresh
   workflow_dispatch:         # Manual trigger from Actions tab
 
 jobs:
